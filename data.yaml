@@ -1,0 +1,8 @@
+names:
+- Platelets
+- RBC
+- WBC
+nc: 3
+train: BCCD-4/train/images
+val: BCCD-4/valid/images
+test: BCCD-4/test/images

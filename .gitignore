@@ -1,0 +1,43 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Model weights (too large for git)
+*.pt
+*.onnx
+
+# Dataset (users download their own)
+BCCD-4/
+
+# Test images (user-specific)
+test_images/
+
+# Trained model weights (keep plots, exclude weights)
+runs/detect/yolo_training/weights/
+
+# Leftover nested inference results
+runs/detect/results/
+
+# Inference output (generated at runtime)
+results/predictions/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/

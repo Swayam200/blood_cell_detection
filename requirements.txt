@@ -1,0 +1,29 @@
+# YOLO Object Detection Project — Requirements
+# Install: pip install -r requirements.txt
+
+# Core
+ultralytics>=8.0.0        # YOLOv8 framework
+torch>=2.0.0              # PyTorch
+torchvision>=0.15.0       # PyTorch vision utilities
+
+# Data & Image Processing
+opencv-python>=4.8.0      # Computer vision
+Pillow>=10.0.0            # Image I/O
+numpy>=1.24.0             # Numerical computing
+
+# Visualization
+matplotlib>=3.7.0         # Plotting
+seaborn>=0.12.0           # Statistical data visualization
+
+# Dataset Management
+roboflow>=1.1.0           # Download datasets from Roboflow
+
+# Utilities
+PyYAML>=6.0               # YAML file handling
+tqdm>=4.65.0              # Progress bars
+pandas>=2.0.0             # Data analysis
+scipy>=1.10.0             # Scientific computing
+
+# Model Export (optional)
+onnx>=1.14.0              # ONNX model export
+onnxruntime>=1.15.0       # ONNX runtime
