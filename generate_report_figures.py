@@ -145,7 +145,7 @@ def create_detection_grid():
     )
 
     if not pred_images:
-        print("⚠  No validation prediction images found — skipping detection grid")
+        print("⚠  No validation prediction images found - skipping detection grid")
         return
 
     fig, axes = plt.subplots(1, len(pred_images), figsize=(6 * len(pred_images), 6))
@@ -186,7 +186,7 @@ def create_workflow_diagram():
 
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.set_title("Object Detection — Project Workflow", fontsize=14, fontweight="bold", pad=20)
+    ax.set_title("Object Detection - Project Workflow", fontsize=14, fontweight="bold", pad=20)
     plt.tight_layout()
     plt.savefig(f"{OUTPUT_DIR}/workflow_diagram.png", dpi=300, bbox_inches="tight")
     plt.close()

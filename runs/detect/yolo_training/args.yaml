@@ -106,4 +106,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: botsort.yaml
-save_dir: /Users/Swayam/Desktop/YOLO Project/runs/detect/runs/detect/yolo_training
+save_dir: /Users/Swayam/Desktop/blood_cell_detection/runs/detect/runs/detect/yolo_training

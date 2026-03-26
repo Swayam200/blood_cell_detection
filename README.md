@@ -24,7 +24,7 @@ This project trains a YOLOv8-nano model on the [BCCD dataset](https://public.rob
 
 ### Key Highlights
 
-- **3 classes** — Platelets · RBC · WBC
+- **3 classes** - Platelets · RBC · WBC
 - **364 annotated images** from the BCCD dataset (MIT license)
 - **YOLOv8n** (nano) for fast training and real-time inference
 - Transfer learning from COCO pre-trained weights
@@ -40,7 +40,7 @@ This project trains a YOLOv8-nano model on the [BCCD dataset](https://public.rob
 | Validation | 37     | 37     |
 | Test       | 18     | 18     |
 
-**Source:** [Roboflow BCCD v4](https://universe.roboflow.com/roboflow-100/bccd) — originally by [cosmicad](https://github.com/cosmicad/dataset) and [akshaylambda](https://github.com/akshaylamba/all_CELL_data).
+**Source:** [Roboflow BCCD v4](https://universe.roboflow.com/roboflow-100/bccd) - originally by [cosmicad](https://github.com/cosmicad/dataset) and [akshaylambda](https://github.com/akshaylamba/all_CELL_data).
 
 Each image is a 416×416 blood smear photograph with bounding-box annotations in YOLO format.
 
@@ -52,12 +52,12 @@ Each image is a 416×416 blood smear photograph with bounding-box annotations in
 
 ## Model Architecture
 
-**YOLOv8n (Nano)** — the smallest and fastest variant in the YOLOv8 family.
+**YOLOv8n (Nano)** - the smallest and fastest variant in the YOLOv8 family.
 
 | Component | Detail |
 |-----------|--------|
-| **Backbone** | CSPDarknet — hierarchical feature extraction |
-| **Neck** | PANet — multi-scale feature fusion |
+| **Backbone** | CSPDarknet - hierarchical feature extraction |
+| **Neck** | PANet - multi-scale feature fusion |
 | **Head** | Decoupled, anchor-free detection at 3 scales |
 | **Activation** | SiLU (Swish) |
 | **Parameters** | ~3.2 M |
@@ -168,15 +168,33 @@ Training progress is printed to the console. Results (plots, weights, CSV) are s
 
 ### Inference
 
+The project features a robust Command-Line Interface (CLI) built with `argparse`.
+
 ```bash
-python inference_yolo.py
+# Test on images (default mode)
+python inference_yolo.py --mode images --source test_images
+
+# Disable automatic metric generation
+python inference_yolo.py --mode images --source test_images --no-analyze
+
+# Test on a video file
+python inference_yolo.py --mode video --source test_video.mp4
+
+# Run real-time detection on webcam
+python inference_yolo.py --mode webcam
 ```
 
-Choose from:
-1. **Test on images** — processes all images in `test_images/`
-2. **Test on video** — runs detection on a video file
-3. **Webcam** — real-time detection (press `q` to quit)
-4. **Analyze** — generates class distribution and confidence charts
+### Web Interface (Streamlit)
+
+A fully functional web application is provided for interactive use.
+
+```bash
+streamlit run app.py
+```
+
+Upload a blood smear image and visualize the YOLOv8 detections drawn on the image in real-time.
+
+![Streamlit UI Screenshot Placeholder - Please replace with real screenshot at runs/detect/yolo_training/streamlit_ui.jpg](runs/detect/yolo_training/streamlit_ui.jpg)
 
 ### Generate Report Figures
 
@@ -192,8 +210,9 @@ Creates publication-ready charts in `report_figures/` using real training metric
 
 ```
 .
+├── app.py                       # Streamlit web application GUI
 ├── train_yolo.py                # Model training script
-├── inference_yolo.py            # Inference & testing script
+├── inference_yolo.py            # Inference & testing script (CLI)
 ├── prepare_data.py              # Dataset preparation helper
 ├── generate_report_figures.py   # Report visualization generator
 ├── data.yaml                    # Dataset configuration
@@ -246,4 +265,4 @@ The BCCD dataset is provided under the [MIT License](https://public.roboflow.ai/
 1. Redmon, J. et al. (2016). *You Only Look Once: Unified, Real-Time Object Detection.* CVPR.
 2. Ultralytics. *YOLOv8.* [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
 3. Lin, T. Y. et al. (2014). *Microsoft COCO: Common Objects in Context.* ECCV.
-4. BCCD Dataset — [public.roboflow.ai/object-detection/bccd](https://public.roboflow.ai/object-detection/bccd)
+4. BCCD Dataset - [public.roboflow.ai/object-detection/bccd](https://public.roboflow.ai/object-detection/bccd)

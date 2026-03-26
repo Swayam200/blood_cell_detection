@@ -1,5 +1,5 @@
 """
-YOLO Object Detection — Training Script
+YOLO Object Detection - Training Script
 Train YOLOv8 on the BCCD (Blood Cell Count and Detection) dataset.
 
 Usage:

@@ -1,4 +1,4 @@
-# YOLO Object Detection Project — Requirements
+# YOLO Object Detection Project - Requirements
 # Install: pip install -r requirements.txt
 
 # Core
@@ -23,6 +23,7 @@ PyYAML>=6.0               # YAML file handling
 tqdm>=4.65.0              # Progress bars
 pandas>=2.0.0             # Data analysis
 scipy>=1.10.0             # Scientific computing
+streamlit>=1.20.0         # Web Application Interface
 
 # Model Export (optional)
 onnx>=1.14.0              # ONNX model export

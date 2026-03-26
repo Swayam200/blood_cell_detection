@@ -1,5 +1,5 @@
 """
-YOLO Object Detection — Inference Script
+YOLO Object Detection - Inference Script
 Test the trained model on images, video, or webcam.
 
 Usage:
@@ -169,7 +169,7 @@ def analyze_predictions(model_path=DEFAULT_MODEL,
         plt.bar(list(class_counts.keys()), list(class_counts.values()), color="steelblue")
         plt.xlabel("Class")
         plt.ylabel("Detections")
-        plt.title("Object Detection — Class Distribution")
+        plt.title("Object Detection - Class Distribution")
         plt.xticks(rotation=45, ha="right")
         plt.tight_layout()
         plt.savefig("results/class_distribution.png", dpi=150)
@@ -220,30 +220,33 @@ def _display_results(results, max_images=5):
 # ── CLI ──────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="YOLO Object Detection - Inference CLI")
+    parser.add_argument("--mode", type=str, choices=["images", "video", "webcam"], default="images", 
+                        help="Select inference mode (images, video, webcam)")
+    parser.add_argument("--source", type=str, default="test_images", 
+                        help="Path to input images directory or video file")
+    parser.add_argument("--model", type=str, default=DEFAULT_MODEL, 
+                        help="Path to YOLO model weights (.pt)")
+    parser.add_argument("--no-analyze", action="store_true", 
+                        help="Disable analysis statistics generation (images mode only)")
+    
+    args = parser.parse_args()
+
     print("\n" + "=" * 50)
-    print("YOLO Object Detection — Inference")
+    print(f"YOLO Object Detection - Inference [{args.mode.upper()}]")
     print("=" * 50)
-    print("\n1. Test on images")
-    print("2. Test on video")
-    print("3. Test on webcam (real-time)")
-    print("4. Analyze predictions and generate statistics")
 
-    choice = input("\nEnter your choice (1-4): ").strip()
-
-    if choice == "1":
-        test_on_images()
-        analyze_predictions()
-    elif choice == "2":
-        video = input("Enter video path: ").strip()
-        test_on_video(video_path=video)
-    elif choice == "3":
-        test_on_webcam()
-    elif choice == "4":
-        analyze_predictions()
-    else:
-        print("Invalid choice — running image inference by default.")
-        test_on_images()
-        analyze_predictions()
+    if args.mode == "images":
+        # Ensure source is treated as directory if running image mode
+        test_on_images(model_path=args.model, test_images_path=args.source)
+        if not args.no_analyze:
+            analyze_predictions(model_path=args.model, test_images_path=args.source)
+    elif args.mode == "video":
+        test_on_video(model_path=args.model, video_path=args.source)
+    elif args.mode == "webcam":
+        test_on_webcam(model_path=args.model)
 
     print("\n" + "=" * 50)
     print("Inference completed!")
